@@ -1,0 +1,274 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:2rem 0}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2rem}
+.top-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.top-nav{display:flex;gap:1.5rem}
+.nav-item{font-size:13px;color:var(--color-text-tertiary);cursor:pointer;padding-bottom:2px;border-bottom:1.5px solid transparent}
+.nav-item.active{color:var(--color-text-primary);border-bottom-color:var(--color-text-primary)}
+.view{display:none}.view.active{display:block}
+textarea{width:100%;border:none;border-bottom:0.5px solid var(--color-border-tertiary);background:transparent;font-size:15px;font-family:var(--font-sans);color:var(--color-text-primary);padding:0 0 12px;resize:none;min-height:56px;outline:none;line-height:1.7}
+textarea::placeholder{color:var(--color-text-tertiary)}
+textarea:focus{border-bottom-color:var(--color-border-primary)}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.hint{font-size:12px;color:var(--color-text-tertiary)}
+.run-btn{font-size:13px;color:var(--color-text-primary);background:none;border:0.5px solid var(--color-border-secondary);border-radius:99px;padding:6px 16px;cursor:pointer}
+.run-btn:hover{background:var(--color-background-secondary)}
+.run-btn:disabled{opacity:0.4;cursor:default}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:2rem 0}
+.section-label{font-size:11px;color:var(--color-text-tertiary);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.sentence-out{font-size:15px;line-height:1.8;color:var(--color-text-primary);margin-bottom:1.5rem}
+.hl{background:#EEEDFE;color:#3C3489;border-radius:3px;padding:1px 4px;cursor:default}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:99px;padding:3px 10px}
+.explain{font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-top:0}
+.vcard{padding:12px 14px;background:var(--color-background-primary);cursor:pointer}
+.vcard:hover{background:var(--color-background-secondary)}
+.vcard .w{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.vcard .ph{font-size:11px;color:#534AB7;font-family:var(--font-mono);margin:2px 0}
+.vcard .ps{font-size:11px;color:var(--color-text-tertiary)}
+.vcard .mn{font-size:12px;color:var(--color-text-secondary);margin-top:4px;line-height:1.4}
+.vcard .mn.h{background:var(--color-background-tertiary);color:transparent;border-radius:2px;user-select:none}
+.transl{font-size:13px;color:var(--color-text-secondary);line-height:1.7}
+.note-input{width:100%;border:none;border-bottom:0.5px solid var(--color-border-tertiary);background:transparent;font-size:13px;font-family:var(--font-sans);color:var(--color-text-primary);padding:0 0 8px;resize:none;min-height:40px;outline:none;line-height:1.7}
+.note-input::placeholder{color:var(--color-text-tertiary)}
+.note-input:focus{border-bottom-color:var(--color-border-primary)}
+.foot{display:flex;align-items:center;gap:12px;margin-top:1.5rem}
+.pill{font-size:12px;padding:4px 12px;border-radius:99px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);background:none}
+.pill:hover{background:var(--color-background-secondary)}
+.pill.ok{border-color:#1D9E75;color:#085041}
+.pill.ok:hover{background:#E1F5EE}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--color-border-tertiary);cursor:pointer}
+.dot.learning{background:#FAC775}.dot.done{background:#1D9E75}
+.pbar-wrap{height:2px;background:var(--color-background-secondary);border-radius:99px;margin-bottom:6px;overflow:hidden}
+.pbar{height:100%;background:#534AB7;border-radius:99px;transition:width .4s}
+.pstat{font-size:12px;color:var(--color-text-tertiary)}
+.stat-row{display:flex;gap:2rem;margin-bottom:2rem}
+.stat-item .n{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-item .l{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+.log-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer}
+.log-item:hover .li-txt{color:#534AB7}
+.li-n{font-size:12px;color:var(--color-text-tertiary);min-width:18px;padding-top:1px}
+.li-txt{font-size:13px;color:var(--color-text-secondary);line-height:1.5;flex:1}
+.li-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.li-dot.new{background:var(--color-border-tertiary)}.li-dot.learning{background:#FAC775}.li-dot.done{background:#1D9E75}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.empty{font-size:13px;color:var(--color-text-tertiary);padding:2rem 0}
+</style>
+
+<div class="wrap">
+  <h2 style="position:absolute;width:1px;height:1px;overflow:hidden">IELTS sentence analyzer</h2>
+
+  <div class="top">
+    <span class="top-title">IELTS analyzer</span>
+    <div class="top-nav">
+      <span class="nav-item active" onclick="nav('analyze')">Today</span>
+      <span class="nav-item" onclick="nav('vocab')">Vocab</span>
+      <span class="nav-item" onclick="nav('log')">Log</span>
+    </div>
+  </div>
+
+  <div id="v-analyze" class="view active">
+    <div class="pbar-wrap"><div class="pbar" id="pb" style="width:0%"></div></div>
+    <div class="pstat" id="pstat">0 / 10 today</div>
+
+    <div class="divider"></div>
+
+    <textarea id="inp" rows="3" placeholder="Paste an IELTS sentence…" oninput="autoResize(this)"></textarea>
+    <div class="row">
+      <span class="hint" id="hint"></span>
+      <button class="run-btn" id="runBtn" onclick="analyse()">Analyse</button>
+    </div>
+
+    <div id="result" style="display:none">
+      <div class="divider"></div>
+
+      <div class="sentence-out" id="sentOut"></div>
+
+      <div class="section-label">Structure</div>
+      <div class="tags" id="tagRow"></div>
+      <div class="explain" id="explainTxt"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-label" style="margin-bottom:8px">Vocabulary <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--color-text-tertiary)">— tap to reveal</span></div>
+      <div class="vgrid" id="vgrid"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-label">Translation</div>
+      <div class="transl" id="transl"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-label">Notes</div>
+      <textarea class="note-input" id="noteInp" rows="2" placeholder="Synonyms, collocations, memory hook…" oninput="autoResize(this)"></textarea>
+
+      <div class="foot">
+        <button class="pill" onclick="markStatus('learning')">Still learning</button>
+        <button class="pill ok" onclick="markStatus('done')"><i class="ti ti-check" style="font-size:12px" aria-hidden="true"></i> Mastered</button>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-vocab" class="view">
+    <div class="rv-grid" id="rvGrid"></div>
+    <div class="empty" id="rvEmpty" style="display:none">No vocabulary yet — analyse a sentence first.</div>
+  </div>
+
+  <div id="v-log" class="view">
+    <div class="stat-row">
+      <div class="stat-item"><div class="n" id="sTotal">0</div><div class="l">sentences</div></div>
+      <div class="stat-item"><div class="n" id="sDone">0</div><div class="l">mastered</div></div>
+      <div class="stat-item"><div class="n" id="sWords">0</div><div class="l">words</div></div>
+    </div>
+    <div id="logList"></div>
+    <div class="empty" id="logEmpty" style="display:none">No sentences yet.</div>
+  </div>
+</div>
+
+<script>
+let data=[];
+try{data=JSON.parse(localStorage.getItem('ielts_v4')||'[]')}catch(e){}
+let cur=null;
+
+function nav(id){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelector(`[onclick="nav('${id}')"]`).classList.add('active');
+  document.getElementById('v-'+id).classList.add('active');
+  if(id==='vocab')renderVocab();
+  if(id==='log')renderLog();
+}
+
+function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}
+
+function updateProgress(){
+  const t=data.length,d=data.filter(s=>s.status==='done').length;
+  document.getElementById('pb').style.width=(Math.min(t,10)/10*100)+'%';
+  document.getElementById('pstat').textContent=`${t} / 10 today · ${d} mastered`;
+  renderDots();
+}
+
+function renderDots(){
+  const c=document.getElementById('dots');c.innerHTML='';
+  data.slice(-10).forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='dot '+(s.status||'new');
+    const idx=data.length-Math.min(data.length,10)+i;
+    d.onclick=()=>loadItem(idx);
+    c.appendChild(d);
+  });
+}
+
+async function analyse(){
+  const txt=document.getElementById('inp').value.trim();
+  if(!txt)return;
+  const btn=document.getElementById('runBtn');
+  btn.textContent='…';btn.disabled=true;
+  document.getElementById('hint').textContent='';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are an IELTS sentence analysis assistant. Return only a raw JSON object, no markdown:
+{"structure_tags":["Main clause","Relative clause" etc, max 5],"structure_explain":"1–2 sentences on grammar structure in English","vocab":[{"word":"","phonetic":"/IPA/","pos":"n./v./adj. etc","meaning":"brief Chinese definition"}, max 6],"translation":"natural Chinese translation"}`,
+        messages:[{role:'user',content:txt}]
+      })
+    });
+    const json=await res.json();
+    const raw=json.content.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim();
+    const p=JSON.parse(raw);
+    cur={sentence:txt,...p,status:'new',note:'',id:Date.now()};
+    renderResult(cur);
+    document.getElementById('result').style.display='block';
+    updateProgress();
+  }catch(e){
+    document.getElementById('hint').textContent='Analysis failed — please try again.';
+  }
+  btn.textContent='Analyse';btn.disabled=false;
+}
+
+function renderResult(s){
+  document.getElementById('sentOut').innerHTML=hl(s.sentence,s.vocab||[]);
+  document.getElementById('tagRow').innerHTML=(s.structure_tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('explainTxt').textContent=s.structure_explain||'';
+  document.getElementById('vgrid').innerHTML=(s.vocab||[]).map(vCard).join('');
+  document.getElementById('transl').textContent=s.translation||'';
+  document.getElementById('noteInp').value=s.note||'';
+  renderDots();
+}
+
+function vCard(v){
+  return`<div class="vcard" onclick="flip(this)"><div class="w">${v.word}</div><div class="ph">${v.phonetic||''}</div><div class="ps">${v.pos}</div><div class="mn h">${v.meaning}</div></div>`;
+}
+
+function flip(el){el.querySelector('.mn').classList.toggle('h')}
+
+function hl(txt,vocab){
+  let r=txt;
+  (vocab||[]).forEach(v=>{
+    const re=new RegExp(`\\b(${v.word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})\\b`,'gi');
+    r=r.replace(re,`<span class="hl" title="${v.meaning}">$1</span>`);
+  });
+  return r;
+}
+
+function saveNote(){
+  if(cur){cur.note=document.getElementById('noteInp').value;upsert(cur);}
+}
+
+function markStatus(st){
+  if(!cur)return;
+  saveNote();cur.status=st;upsert(cur);renderResult(cur);updateProgress();
+}
+
+function upsert(s){
+  const i=data.findIndex(x=>x.id===s.id);
+  if(i>=0)data[i]=s;else data.push(s);
+  try{localStorage.setItem('ielts_v4',JSON.stringify(data))}catch(e){}
+}
+
+function loadItem(idx){
+  cur=data[idx];
+  document.getElementById('inp').value=cur.sentence;
+  autoResize(document.getElementById('inp'));
+  renderResult(cur);
+  document.getElementById('result').style.display='block';
+  nav('analyze');
+}
+
+function renderVocab(){
+  const g=document.getElementById('rvGrid'),e=document.getElementById('rvEmpty');
+  const all=data.flatMap(s=>s.vocab||[]);
+  if(!all.length){g.innerHTML='';e.style.display='block';return;}
+  e.style.display='none';
+  g.innerHTML=all.map(vCard).join('');
+}
+
+function renderLog(){
+  document.getElementById('sTotal').textContent=data.length;
+  document.getElementById('sDone').textContent=data.filter(s=>s.status==='done').length;
+  document.getElementById('sWords').textContent=data.reduce((a,s)=>a+(s.vocab||[]).length,0);
+  const list=document.getElementById('logList'),e=document.getElementById('logEmpty');
+  if(!data.length){list.innerHTML='';e.style.display='block';return;}
+  e.style.display='none';
+  list.innerHTML=data.map((s,i)=>`
+    <div class="log-item" onclick="loadItem(${i})">
+      <div class="li-n">${i+1}</div>
+      <div class="li-txt">${s.sentence.substring(0,90)}${s.sentence.length>90?'…':''}</div>
+      <div class="li-dot ${s.status||'new'}"></div>
+    </div>`).join('');
+}
+
+document.getElementById('noteInp').addEventListener('blur',saveNote);
+updateProgress();
+</script>
